@@ -10,8 +10,6 @@ async function open_(pw){
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:600000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt']);
   const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},k,d.slice(28));
   const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  let films;window.openFilms=()=>films??=(async()=>{const e=new Uint8Array(await(await fetch('films.bin')).arrayBuffer()),q=await crypto.subtle.decrypt({name:'AES-GCM',iv:e.slice(0,12)},k,e.slice(12)),
-    n=new DataView(q).getUint32(0),t=JSON.parse(new TextDecoder().decode(new Uint8Array(q,4,n))),o={};let at=4+n;for(const c in t){o[c]=new Blob([new Uint8Array(q,at,t[c])],{type:'video/mp4'});at+=t[c]}return o})();
   sessionStorage.setItem('finder',pw);document.open();document.write(h);document.close();
 }
 async function go(pw,quiet){b.disabled=true;m.textContent='جارٍ فتح الموقع…';
